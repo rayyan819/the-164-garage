@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE 1:64 GARAGE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071012;color:#f2eee4;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;border-bottom:1px solid #284044;position:sticky;top:0;background:#071012}
+.logo{font-weight:900;color:#c9a45d;font-size:22px}
+nav a{color:#eee;text-decoration:none;margin-left:15px;font-size:12px}
+.hero{padding:75px 8%;background:radial-gradient(circle at 80%,#174b4b,#071012 60%)}
+.tag{color:#70b9ae;letter-spacing:3px;font-size:11px}
+h1{font-size:clamp(48px,10vw,85px);line-height:.95;margin:20px 0}
+.gold{color:#c9a45d}
+p{color:#aab8b3;line-height:1.7}
+.btn{display:inline-block;background:#c9a45d;color:#101615;padding:15px 22px;text-decoration:none;font-weight:bold;margin-top:15px}
+section{padding:55px 8%}
+h2{font-size:38px}
+.filters button{background:none;color:white;border:1px solid #52605d;padding:10px;margin:4px}
+.filters button:focus{border-color:#c9a45d;color:#c9a45d}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:#102023;padding:14px;border:1px solid #284044}
+.photo{height:125px;background:linear-gradient(135deg,#183b3c,#091416);display:grid;place-items:center;color:#c9a45d;font-size:28px;font-weight:bold}
+.card h3{font-size:16px}
+.card small{color:#70b9ae}
+.price{color:#c9a45d;font-weight:bold}
+.card button{width:100%;padding:12px;background:#c9a45d;border:0;font-weight:bold;margin-top:10px}
+footer{padding:35px 8%;background:#030809;color:#aab8b3}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">THE 1:64 GARAGE</div>
+<nav><a href="#shop">SHOP</a><a href="#about">ABOUT</a></nav>
+</header>
+<div class="hero">
+<div class="tag">THE COLLECTOR'S PIT LANE</div>
+<h1>SMALL CARS.<br><span class="gold">BIG PASSION.</span></h1>
+<p>Miniature machines. Legendary details. A garage built for collectors.</p>
+<a class="btn" href="#shop">EXPLORE THE GARAGE ↗</a>
+</div>
+<section id="shop">
+<div class="tag">OUR COLLECTION</div>
+<h2>SHOP THE <span class="gold">GARAGE.</span></h2>
+<div class="filters">
+<button onclick="filter('all')">ALL</button>
+<button onclick="filter('MINI GT')">MINI GT</button>
+<button onclick="filter('BBURAGO')">BBURAGO</button>
+<button onclick="filter('CCA')">CCA</button>
+</div>
+<div class="grid" id="products"></div>
+</section>
+<section id="about" style="background:#0d1b1d">
+<div class="tag">OUR PASSION</div>
+<h2>WHERE SCALE <span class="gold">MEETS SPEED.</span></h2>
+<p>THE 1:64 GARAGE brings diecast collectors closer to the cars they love. Discover your next miniature masterpiece.</p>
+</section>
+<footer>
+<strong class="gold">THE 1:64 GARAGE</strong>
+<p>Small Cars. Big Passion.</p>
+<p>Shipping across Maharashtra.</p>
+<p>Contact us through Instagram DM to order.</p>
+</footer>
+<script>
+const cars=[
+['MINI GT','Chevrolet Corvette Z06 GT3.R #13 AWA'],
+['BBURAGO','Ferrari F50 — Red'],
+['CCA','McLaren P1 GTR — Orange'],
+['CCA','Nissan GT-R R35 — White']
+];
+function filter(brand){
+document.getElementById('products').innerHTML=cars.filter(c=>brand==='all'||c[0]===brand).map(c=>`
+<div class="card">
+<div class="photo">1:64</div>
+<small>${c[0]}</small>
+<h3>${c[1]}</h3>
+<div class="price">Price coming soon</div>
+<button onclick="order('${c[1]}')">ORDER VIA WHATSAPP</button>
+</div>`).join('');
+}
+function order(product){
+alert('Message THE 1:64 GARAGE on Instagram to order: '+product);
+}
+filter('all');
+</script>
+</body>
+</html>
